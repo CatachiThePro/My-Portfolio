@@ -55,7 +55,7 @@ const subtopicsByCategory = {
     {
       title: 'Real Estate',
       videos: [
-        { title: 'Real estate agent: brand intro', src: '/videos/perla-revised.mp4', landscape: true },
+        { title: 'Commercial real estate: Indianapolis explainer', youtubeId: 'Zc34oq41Dn4', landscape: true },
       ],
     },
     {
