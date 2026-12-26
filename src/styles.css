@@ -120,6 +120,25 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 }
 .hero-label-left { left: 6.5%; animation: label-in-left .7s .25s both; }
 .hero-label-right { right: 6.5%; font-size: clamp(10px, 1.3vw, 17px); letter-spacing: .28em; animation: label-in-right .7s .35s both; }
+.hero-email {
+  position: absolute;
+  z-index: 4;
+  top: 6.5%;
+  left: calc(6.5% + clamp(118px, 12.5vw, 152px));
+  padding: 9px 16px;
+  border: 1px solid rgba(255, 255, 255, .82);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .5);
+  box-shadow: 0 5px 18px rgba(24, 28, 32, .07), inset 0 1px 0 rgba(255, 255, 255, .95);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  font-size: clamp(12px, 1.05vw, 15px);
+  font-weight: 600;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  transition: background .35s ease;
+}
+.hero-email:hover { background: #fff; }
 .hero h1 {
   position: absolute;
   z-index: 1;
@@ -198,6 +217,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 .project-card { min-width: 0; }
 .project-video { display: block; width: 100%; aspect-ratio: 9 / 16; border: 1px solid rgba(255,255,255,.8); border-radius: 20px; background: #171717; box-shadow: 0 9px 26px rgba(24, 28, 32, .11); object-fit: contain; }
 .project-video.is-landscape { aspect-ratio: 16 / 9; }
+.project-title { margin: 11px 4px 0; font-size: 14px; font-weight: 600; line-height: 1.35; }
 .empty-category { grid-column: 1 / -1; margin: 0; padding: 20px; border: 1px solid var(--rule); color: var(--muted); font-size: 11px; }
 
 .about-section {
@@ -389,6 +409,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
   .hero-label { top: 5%; }
   .hero-label-left { left: 5%; }
   .hero-label-right { right: 5%; }
+  .hero-email { top: calc(5% + 46px); left: 50%; font-size: 13px; transform: translateX(-50%); }
   .hero h1 { top: 49%; --hero-title-scale: .82; font-size: clamp(30px, 15vw, 110px); }
   .hero-portrait { --portrait-compensation: 1.22; height: 1.75em; max-width: 1.35em; }
   .hero-symbols { bottom: 4.5%; }

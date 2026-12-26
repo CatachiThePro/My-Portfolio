@@ -7,68 +7,68 @@ const categories = [
 
 const videosByTopic = {
   'AI Videos': [
-    { src: '/videos/ai-video-01.mp4', poster: '/images/ai-video-01-thumb.jpg' },
-    { src: '/videos/ai-video-02.mp4', poster: '/images/ai-video-02-thumb.jpg' },
+    { title: 'AI presenter: tech reel', src: '/videos/ai-video-01.mp4', poster: '/images/ai-video-01-thumb.jpg' },
+    { title: 'AI doctor: fertility explainer', src: '/videos/ai-video-02.mp4', poster: '/images/ai-video-02-thumb.jpg' },
   ],
   'Events & Highlights': [
-    { src: '/videos/events-01.mp4', poster: '/images/events-01-thumb.jpg' },
-    { src: '/videos/events-02.mp4', poster: '/images/events-02-thumb.jpg' },
+    { title: 'DJ night: Halloween event promo', src: '/videos/events-01.mp4', poster: '/images/events-01-thumb.jpg' },
+    { title: 'Live concert: teaser film', src: '/videos/events-02.mp4', poster: '/images/events-02-thumb.jpg' },
   ],
   'Education & Institutional Videos': [
-    { src: '/videos/education-01.mp4', landscape: true },
-    { src: '/videos/education-02.mp4' },
-    { src: '/videos/education-03.mp4' },
+    { title: 'School: campus film', src: '/videos/education-01.mp4', landscape: true },
+    { title: 'Preschool: a day at school', src: '/videos/education-02.mp4' },
+    { title: 'Preschool: student-led tour', src: '/videos/education-03.mp4' },
   ],
   'Animation & Motion Graphics': [
-    { src: '/videos/animation-01.mp4', poster: '/images/animation-01-thumb.jpg' },
+    { title: 'Fertility explainer: motion graphics', src: '/videos/animation-01.mp4', poster: '/images/animation-01-thumb.jpg' },
   ],
   'Talking Head Videos': [
-    { src: '/videos/talking-head-01.mp4?v=perla-replacement-20261126', poster: '/images/talking-head-01-thumb.jpg' },
-    { src: '/videos/talking-head-02.mp4', poster: '/images/talking-head-02-thumb.jpg' },
-    { src: '/videos/talking-head-03.mp4', poster: '/images/talking-head-03-thumb.jpg' },
-    { src: '/videos/talking-head-04.mp4', poster: '/images/talking-head-04-thumb.jpg' },
+    { title: 'Real estate agent: brand intro', src: '/videos/talking-head-01.mp4?v=perla-replacement-20261126', poster: '/images/talking-head-01-thumb.jpg' },
+    { title: 'Travel company: scam warning', src: '/videos/talking-head-02.mp4', poster: '/images/talking-head-02-thumb.jpg' },
+    { title: 'Food reel: restaurant interview', src: '/videos/talking-head-03.mp4', poster: '/images/talking-head-03-thumb.jpg' },
+    { title: 'Investment company: Hindi explainer', src: '/videos/talking-head-04.mp4', poster: '/images/talking-head-04-thumb.jpg' },
   ],
   'Product Commercials': [
-    { src: '/videos/product-01.mp4', poster: '/images/product-01-thumb.jpg' },
-    { src: '/videos/product-02.mp4', poster: '/images/product-02-thumb.jpg' },
+    { title: 'Sweets brand: gift box ad', src: '/videos/product-01.mp4', poster: '/images/product-01-thumb.jpg' },
+    { title: 'Furniture brand: founder-led ad', src: '/videos/product-02.mp4', poster: '/images/product-02-thumb.jpg' },
   ],
   'Healthcare & Medical Videos': [
-    { src: '/videos/healthcare-01.mp4', poster: '/images/healthcare-01-thumb.jpg' },
-    { src: '/videos/healthcare-02.mp4', poster: '/images/healthcare-02-thumb.jpg' },
-    { src: '/videos/healthcare-03.mp4', poster: '/images/healthcare-03-thumb.jpg' },
-    { src: '/videos/healthcare-04.mp4', poster: '/images/healthcare-04-thumb.jpg' },
-    { src: '/videos/healthcare-05.mp4', poster: '/images/healthcare-05-thumb.jpg' },
+    { title: 'Fertility clinic: testing egg quality', src: '/videos/healthcare-01.mp4', poster: '/images/healthcare-01-thumb.jpg' },
+    { title: 'Fertility clinic: how egg freezing works', src: '/videos/healthcare-02.mp4', poster: '/images/healthcare-02-thumb.jpg' },
+    { title: 'Fertility clinic: egg freezing questions', src: '/videos/healthcare-03.mp4', poster: '/images/healthcare-03-thumb.jpg' },
+    { title: 'Fertility clinic: hormones and irregular cycles', src: '/videos/healthcare-04.mp4', poster: '/images/healthcare-04-thumb.jpg' },
+    { title: 'Fertility clinic: what high LH means', src: '/videos/healthcare-05.mp4', poster: '/images/healthcare-05-thumb.jpg' },
   ],
 }
 
 const subtopicsByCategory = {
   'Short-form Videos': [
+    { title: 'Healthcare & Medical Videos', videos: videosByTopic['Healthcare & Medical Videos'] },
     { title: 'Talking Head Videos', videos: videosByTopic['Talking Head Videos'] },
     { title: 'Product Commercials', videos: videosByTopic['Product Commercials'] },
     { title: 'Events & Highlights', videos: videosByTopic['Events & Highlights'] },
     { title: 'Education & Institutional Videos', videos: videosByTopic['Education & Institutional Videos'] },
     { title: 'Animation & Motion Graphics', videos: videosByTopic['Animation & Motion Graphics'] },
     { title: 'AI Videos', videos: videosByTopic['AI Videos'] },
-    { title: 'Healthcare & Medical Videos', videos: videosByTopic['Healthcare & Medical Videos'] },
   ],
   'Long-form Videos': [
     {
       title: 'Real Estate',
       videos: [
-        { src: '/videos/perla-revised.mp4', landscape: true },
+        { title: 'Real estate agent: brand intro', src: '/videos/perla-revised.mp4', landscape: true },
       ],
     },
     {
       title: 'Product Commercials',
       videos: [
-        { src: '/videos/product-03.mp4', poster: '/images/product-03-thumb.jpg', landscape: true },
+        { title: 'Scooter brand: product film', src: '/videos/product-03.mp4', poster: '/images/product-03-thumb.jpg', landscape: true },
       ],
     },
     {
       title: 'Podcasts',
       videos: [
-        { youtubeId: 'I0ne3xAnZu8', landscape: true },
-        { youtubeId: '_321SAVRrGY', landscape: true },
+        { title: 'Podcast: faith and spiritual tourism', youtubeId: 'I0ne3xAnZu8', landscape: true },
+        { title: 'Podcast: 20 years of design lessons', youtubeId: '_321SAVRrGY', landscape: true },
       ],
     },
   ],
@@ -113,6 +113,7 @@ function App() {
           <span className="symbol-diamond">✦</span>
           <span className="symbol-flower">✿</span>
         </div>
+        <a className="hero-email" href="mailto:tavneesh04@gmail.com">tavneesh04@gmail.com <span aria-hidden="true">↗</span></a>
         <div className="hero-bottom-left">AVNEESH TRIPATHI</div>
         <a className="hero-bottom-right" href="#work">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a>
       </section>
@@ -173,7 +174,7 @@ function App() {
               <p className="experience-date">2023–PRESENT</p>
               <p className="experience-heading">VIDEO EDITOR &amp; MOTION DESIGNER</p>
               <p className="experience-role">Cinematic edits, motion graphics, and social content.</p>
-              <p className="experience-copy">Real estate · Talking head · Short form · Long form</p>
+              <p className="experience-copy">Healthcare · Real estate · Talking head · Short form · Long form</p>
             </section>
             <a className="text-link" href="https://wa.me/917355167784" target="_blank" rel="noreferrer">LET’S WORK TOGETHER <span aria-hidden="true">↗</span></a>
           </aside>
@@ -261,7 +262,7 @@ function App() {
                   <iframe
                     className={`project-video${video.landscape ? ' is-landscape' : ''}`}
                     src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}`}
-                    title={`${label} sample ${videoIndex + 1}`}
+                    title={video.title ?? `${label} sample ${videoIndex + 1}`}
                     loading="lazy"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     referrerPolicy="strict-origin-when-cross-origin"
@@ -275,9 +276,10 @@ function App() {
                     controls
                     playsInline
                     preload="none"
-                    aria-label={`${label} sample ${videoIndex + 1}`}
+                    aria-label={video.title ?? `${label} sample ${videoIndex + 1}`}
                   />
                 )}
+                {video.title && <h4 className="project-title">{video.title}</h4>}
               </article>
             )
 
