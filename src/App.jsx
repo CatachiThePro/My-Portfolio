@@ -1,11 +1,78 @@
 import { useState } from 'react'
 
 const categories = [
-  { title: 'Real Estate', type: 'PROPERTY FILMS', posterSrc: '/images/real-estate.svg' },
-  { title: 'Talking Head', type: 'INTERVIEWS & CREATOR CONTENT', posterSrc: '/images/talking-head.svg' },
-  { title: 'Short Form', type: 'REELS & SOCIAL', posterSrc: '/images/short-form.svg' },
-  { title: 'Long Form', type: 'YOUTUBE & STORIES', posterSrc: '/images/long-form.svg' },
+  'Short-form Videos',
+  'Long-form Videos',
 ]
+
+const videosByTopic = {
+  'AI Videos': [
+    { src: '/videos/ai-video-01.mp4', poster: '/images/ai-video-01-thumb.jpg' },
+    { src: '/videos/ai-video-02.mp4', poster: '/images/ai-video-02-thumb.jpg' },
+  ],
+  'Events & Highlights': [
+    { src: '/videos/events-01.mp4', poster: '/images/events-01-thumb.jpg' },
+    { src: '/videos/events-02.mp4', poster: '/images/events-02-thumb.jpg' },
+  ],
+  'Education & Institutional Videos': [
+    { src: '/videos/education-01.mp4', landscape: true },
+    { src: '/videos/education-02.mp4' },
+    { src: '/videos/education-03.mp4' },
+  ],
+  'Animation & Motion Graphics': [
+    { src: '/videos/animation-01.mp4', poster: '/images/animation-01-thumb.jpg' },
+  ],
+  'Talking Head Videos': [
+    { src: '/videos/talking-head-01.mp4?v=perla-replacement-20261126', poster: '/images/talking-head-01-thumb.jpg' },
+    { src: '/videos/talking-head-02.mp4', poster: '/images/talking-head-02-thumb.jpg' },
+    { src: '/videos/talking-head-03.mp4', poster: '/images/talking-head-03-thumb.jpg' },
+    { src: '/videos/talking-head-04.mp4', poster: '/images/talking-head-04-thumb.jpg' },
+  ],
+  'Product Commercials': [
+    { src: '/videos/product-01.mp4', poster: '/images/product-01-thumb.jpg' },
+    { src: '/videos/product-02.mp4', poster: '/images/product-02-thumb.jpg' },
+  ],
+  'Healthcare & Medical Videos': [
+    { src: '/videos/healthcare-01.mp4', poster: '/images/healthcare-01-thumb.jpg' },
+    { src: '/videos/healthcare-02.mp4', poster: '/images/healthcare-02-thumb.jpg' },
+    { src: '/videos/healthcare-03.mp4', poster: '/images/healthcare-03-thumb.jpg' },
+    { src: '/videos/healthcare-04.mp4', poster: '/images/healthcare-04-thumb.jpg' },
+    { src: '/videos/healthcare-05.mp4', poster: '/images/healthcare-05-thumb.jpg' },
+  ],
+}
+
+const subtopicsByCategory = {
+  'Short-form Videos': [
+    { title: 'Talking Head Videos', videos: videosByTopic['Talking Head Videos'] },
+    { title: 'Product Commercials', videos: videosByTopic['Product Commercials'] },
+    { title: 'Events & Highlights', videos: videosByTopic['Events & Highlights'] },
+    { title: 'Education & Institutional Videos', videos: videosByTopic['Education & Institutional Videos'] },
+    { title: 'Animation & Motion Graphics', videos: videosByTopic['Animation & Motion Graphics'] },
+    { title: 'AI Videos', videos: videosByTopic['AI Videos'] },
+    { title: 'Healthcare & Medical Videos', videos: videosByTopic['Healthcare & Medical Videos'] },
+  ],
+  'Long-form Videos': [
+    {
+      title: 'Real Estate',
+      videos: [
+        { src: '/videos/perla-revised.mp4', landscape: true },
+      ],
+    },
+    {
+      title: 'Product Commercials',
+      videos: [
+        { src: '/videos/product-03.mp4', poster: '/images/product-03-thumb.jpg', landscape: true },
+      ],
+    },
+    {
+      title: 'Podcasts',
+      videos: [
+        { youtubeId: 'I0ne3xAnZu8', landscape: true },
+        { youtubeId: '_321SAVRrGY', landscape: true },
+      ],
+    },
+  ],
+}
 
 const services = [
   'Short-Form\nContent',
@@ -14,11 +81,6 @@ const services = [
   'Color\nGrading',
   'YouTube\nEditing',
   'UGC Ads',
-]
-
-const videos = [
-  { id: 'trial-raw-j32-11', title: 'Trial raw J32_11', youtubeId: 'Zc34oq41Dn4', categories: ['Real Estate', 'Long Form'] },
-  { id: 'perla-revised', title: 'Perla revised', videoSrc: '/videos/perla-revised.mp4', categories: ['Real Estate', 'Talking Head', 'Short Form'] },
 ]
 
 function App() {
@@ -56,10 +118,12 @@ function App() {
       </section>
 
       <div className="format-strip" aria-label="Editing formats">
-        <span>REAL ESTATE</span><i aria-hidden="true">✳</i>
-        <span>TALKING HEAD</span><i aria-hidden="true">✳</i>
-        <span>SHORT FORM</span><i aria-hidden="true">✳</i>
-        <span>LONG FORM</span>
+        {categories.map((category, index) => (
+          <span className="format-item" key={category}>
+            {index > 0 && <i aria-hidden="true">✳</i>}
+            {category.toUpperCase()}
+          </span>
+        ))}
       </div>
 
       <section className="portfolio-transition" aria-label="Animated portfolio transition">
@@ -106,7 +170,7 @@ function App() {
             </section>
             <section className="experience-block" aria-labelledby="experience-title">
               <h3 id="experience-title">EXPERIENCE</h3>
-              <p className="experience-date">2024–PRESENT</p>
+              <p className="experience-date">2023–PRESENT</p>
               <p className="experience-heading">VIDEO EDITOR &amp; MOTION DESIGNER</p>
               <p className="experience-role">Cinematic edits, motion graphics, and social content.</p>
               <p className="experience-copy">Real estate · Talking head · Short form · Long form</p>
@@ -180,19 +244,45 @@ function App() {
         <div className="section-heading">
           <div>
             <p className="eyebrow">04 — SELECTED PROJECTS</p>
-            <h2>Work by category</h2>
+            <h2>Work by format</h2>
           </div>
-          <p className="section-note">Open a category<br />to view the edits.</p>
+          <p className="section-note">Two formats<br />for video work.</p>
         </div>
 
         <div className="category-groups">
           {categories.map((category, index) => {
-            const categoryVideos = videos.filter((video) => video.categories.includes(category.title))
-            const isOpen = Boolean(openCategories[category.title])
+            const categorySubtopics = subtopicsByCategory[category]
+            const categoryVideos = categorySubtopics?.flatMap((subtopic) => subtopic.videos) ?? []
+            const isOpen = Boolean(openCategories[category])
             const contentId = `category-content-${index}`
+            const renderVideoCard = (video, videoIndex, label = category) => (
+              <article className="project-card" key={video.src ?? video.youtubeId}>
+                {video.youtubeId ? (
+                  <iframe
+                    className={`project-video${video.landscape ? ' is-landscape' : ''}`}
+                    src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}`}
+                    title={`${label} sample ${videoIndex + 1}`}
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                  />
+                ) : (
+                  <video
+                    className={`project-video${video.landscape ? ' is-landscape' : ''}`}
+                    src={video.src}
+                    poster={video.poster}
+                    controls
+                    playsInline
+                    preload="none"
+                    aria-label={`${label} sample ${videoIndex + 1}`}
+                  />
+                )}
+              </article>
+            )
 
             return (
-              <section className={`category-group${isOpen ? ' is-open' : ''}`} key={category.title}>
+              <section className={`category-group${isOpen ? ' is-open' : ''}`} key={category}>
                 <button
                   className="category-toggle"
                   type="button"
@@ -200,53 +290,35 @@ function App() {
                   aria-controls={contentId}
                   onClick={() => setOpenCategories((current) => ({
                     ...current,
-                    [category.title]: !current[category.title],
+                    [category]: !current[category],
                   }))}
                 >
                   <span className="category-number">0{index + 1}</span>
                   <span className="category-label">
-                    <span className="category-title">{category.title}</span>
-                    <span className="category-type">{category.type}</span>
+                    <span className="category-title">{category}</span>
                   </span>
                   <span className="category-action">
-                    <span>{categoryVideos.length} {categoryVideos.length === 1 ? 'VIDEO' : 'VIDEOS'}</span>
+                    <span>{categoryVideos.length} VIDEOS</span>
                     <span className={`category-chevron${isOpen ? ' is-open' : ''}`} aria-hidden="true">+</span>
                   </span>
                 </button>
-                <div className="project-grid" id={contentId} hidden={!isOpen}>
-                  {isOpen && categoryVideos.map((video, videoIndex) => (
-                    <article className="project-card" key={video.id}>
-                      <div className="project-art">
-                        {video.youtubeId ? (
-                          <iframe
-                            className="project-video"
-                            src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}`}
-                            title={`${video.title} video`}
-                            loading="lazy"
-                            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            referrerPolicy="strict-origin-when-cross-origin"
-                            allowFullScreen
-                          />
-                        ) : (
-                          <video
-                            className="project-video"
-                            src={video.videoSrc}
-                            poster={category.posterSrc}
-                            controls
-                            playsInline
-                            preload="none"
-                            aria-label={`${video.title} video`}
-                          />
-                        )}
+                <div className="category-content" id={contentId} hidden={!isOpen}>
+                  {isOpen && categorySubtopics?.length ? categorySubtopics.map((subtopic) => (
+                    <section className="project-subtopic" key={subtopic.title}>
+                      <h3 className="project-subtopic-title">{subtopic.title}</h3>
+                      <div className="project-grid">
+                        {subtopic.videos.map((video, videoIndex) => renderVideoCard(video, videoIndex, subtopic.title))}
                       </div>
-                      <div className="project-meta">
-                        <span>0{videoIndex + 1}</span>
-                        <h3>{video.title}</h3>
-                        <span>VIDEO EDITING</span>
-                      </div>
-                    </article>
-                  ))}
-                  {categoryVideos.length === 0 && <p className="empty-category">New work in this format is coming soon.</p>}
+                    </section>
+                  )) : isOpen && categoryVideos.length > 0 ? (
+                    <div className="project-grid">
+                      {categoryVideos.map((video, videoIndex) => renderVideoCard(video, videoIndex))}
+                    </div>
+                  ) : isOpen && (
+                    <div className="project-grid">
+                      <p className="empty-category">No videos in this category.</p>
+                    </div>
+                  )}
                 </div>
               </section>
             )
