@@ -75,8 +75,9 @@ const subtopicsByCategory = {
   ],
   Websites: [
     {
-      title: 'Clinic Websites',
+      title: 'Business Websites',
       videos: [
+        { title: 'Wise Engineering Consultants: company website', href: 'https://www.wiseengineeringconsultantspvt.ltd', image: '/images/site-wise-engineering.jpg' },
         { title: 'Skin clinic: sample site with a date planner', href: '/samples/fallow-skin/', image: '/images/site-fallow-skin.jpg' },
       ],
     },
@@ -221,7 +222,7 @@ function App() {
               <p className="experience-copy">Healthcare · Real estate · Talking head · Short form · Long form</p>
               <p className="experience-heading experience-second">WEB DESIGNER</p>
               <p className="experience-role">Website design and build, from layout to launch.</p>
-              <p className="experience-copy">Recent work: this portfolio · Skin clinic sample site</p>
+              <p className="experience-copy">Recent work: Wise Engineering Consultants · this portfolio · Skin clinic sample site</p>
             </section>
             <a className="text-link" href="https://wa.me/917355167784" target="_blank" rel="noreferrer">LET’S WORK TOGETHER <span aria-hidden="true">↗</span></a>
           </aside>
