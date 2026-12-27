@@ -77,7 +77,7 @@ const subtopicsByCategory = {
     {
       title: 'Business Websites',
       videos: [
-        { title: 'Wise Engineering Consultants: company website', href: 'https://www.wiseengineeringconsultantspvt.ltd', image: '/images/site-wise-engineering.jpg' },
+        { title: 'Wise Engineering Consultants: company website (team project)', href: 'https://www.wiseengineeringconsultantspvt.ltd', image: '/images/site-wise-engineering.jpg' },
         { title: 'Skin clinic: sample site with a date planner', href: '/samples/fallow-skin/', image: '/images/site-fallow-skin.jpg' },
       ],
     },
