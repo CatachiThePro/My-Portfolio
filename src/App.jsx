@@ -83,13 +83,38 @@ const subtopicsByCategory = {
   ],
 }
 
-const services = [
-  'Short-Form\nContent',
-  'Commercial\nAds',
-  'Motion\nGraphics',
-  'Color\nGrading',
-  'YouTube\nEditing',
-  'UGC Ads',
+const webSkills = [
+  { key: 'html', mark: 'HTML', name: 'HTML' },
+  { key: 'css', mark: 'CSS', name: 'CSS' },
+  { key: 'js', mark: 'JS', name: 'JavaScript' },
+  { key: 'react', mark: 'React', name: 'React' },
+]
+
+const serviceGroups = [
+  {
+    title: 'Video',
+    caption: 'EDITING & MOTION FOR EVERY FRAME',
+    services: [
+      'Short-Form\nContent',
+      'Commercial\nAds',
+      'Motion\nGraphics',
+      'Color\nGrading',
+      'YouTube\nEditing',
+      'UGC Ads',
+    ],
+  },
+  {
+    title: 'Web',
+    caption: 'DESIGN & BUILD FOR EVERY SCREEN',
+    services: [
+      'Website\nDesign',
+      'Landing\nPages',
+      'Clinic\nWebsites',
+      'Booking\nPages',
+      'Website\nRedesigns',
+      'Speed\nFixes',
+    ],
+  },
 ]
 
 function App() {
@@ -127,7 +152,7 @@ function App() {
         <a className="hero-bottom-right" href="#work">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a>
       </section>
 
-      <div className="format-strip" aria-label="Editing formats">
+      <div className="format-strip" aria-label="What I make">
         {categories.map((category, index) => (
           <span className="format-item" key={category}>
             {index > 0 && <i aria-hidden="true">✳</i>}
@@ -153,7 +178,8 @@ function App() {
               <h2 id="about-title">HELLO</h2>
               <h3>Hi, I’m Avneesh Tripathi.</h3>
               <p>Great editing is more than smooth transitions and visual effects. It’s about capturing attention, keeping viewers engaged, and delivering a message people remember.</p>
-              <p>I create cinematic video edits and motion design for brands, creators, and businesses, with a focus on clear storytelling and purposeful pacing. I also design and build websites.</p>
+              <p>I create cinematic video edits and motion design for brands, creators, and businesses, with a focus on clear storytelling and purposeful pacing.</p>
+              <p>I also design and build websites: clear pages that load fast, work well on a phone, and make it easy for people to get in touch or book.</p>
             </div>
             <section className="education-block" aria-labelledby="education-title">
               <h3 id="education-title">EDUCATION</h3>
@@ -165,7 +191,8 @@ function App() {
           <aside className="about-sidebar">
             <section className="skills-block" aria-labelledby="skills-title">
               <h3 id="skills-title">SKILLS</h3>
-              <div className="skill-grid">
+              <h4 className="skill-group-title" id="skills-video">VIDEO</h4>
+              <div className="skill-grid" role="group" aria-labelledby="skills-video">
                 <div className="skill-tile skill-premiere" role="img" aria-label="Adobe Premiere Pro">
                   <span className="skill-app-mark">Pr</span>
                 </div>
@@ -177,13 +204,24 @@ function App() {
                   <img className="resolve-mark" src="/images/davinci-resolve-logo.svg" alt="" />
                 </div>
               </div>
+              <h4 className="skill-group-title" id="skills-web">WEB</h4>
+              <div className="skill-grid" role="group" aria-labelledby="skills-web">
+                {webSkills.map((skill) => (
+                  <div className={`skill-tile skill-web skill-${skill.key}`} role="img" aria-label={skill.name} key={skill.key}>
+                    <span className="skill-app-mark">{skill.mark}</span>
+                  </div>
+                ))}
+              </div>
             </section>
             <section className="experience-block" aria-labelledby="experience-title">
               <h3 id="experience-title">EXPERIENCE</h3>
-              <p className="experience-date">2023–PRESENT</p>
               <p className="experience-heading">VIDEO EDITOR &amp; MOTION DESIGNER</p>
+              <p className="experience-date">2023–PRESENT</p>
               <p className="experience-role">Cinematic edits, motion graphics, and social content.</p>
               <p className="experience-copy">Healthcare · Real estate · Talking head · Short form · Long form</p>
+              <p className="experience-heading experience-second">WEB DESIGNER</p>
+              <p className="experience-role">Website design and build, from layout to launch.</p>
+              <p className="experience-copy">Recent work: this portfolio · Skin clinic sample site</p>
             </section>
             <a className="text-link" href="https://wa.me/917355167784" target="_blank" rel="noreferrer">LET’S WORK TOGETHER <span aria-hidden="true">↗</span></a>
           </aside>
@@ -209,7 +247,7 @@ function App() {
               <span className="crop-handle crop-bottom-center" aria-hidden="true" />
               <span className="crop-handle crop-bottom-right" aria-hidden="true" />
             </div>
-            <figcaption><span>AVNEESH TRIPATHI</span><span>VIDEO EDITOR · 2026</span></figcaption>
+            <figcaption><span>AVNEESH TRIPATHI</span><span>VIDEO &amp; WEB · 2026</span></figcaption>
           </figure>
         </div>
       </section>
@@ -235,18 +273,22 @@ function App() {
           <div className="services-content">
             <h2 className="services-side-title" id="services-title">SERVICES</h2>
             <div className="services-main">
-              <p className="services-caption">EDITING & MOTION FOR EVERY FRAME</p>
-              <div className="services-grid">
-                {services.map((service, index) => (
-                  <article className="service-card" key={service}>
-                    <span className="service-tape" aria-hidden="true" />
-                    <div className="service-note">
-                      <span className="service-number">0{index + 1}</span>
-                      <h3>{service}</h3>
-                    </div>
-                  </article>
-                ))}
-              </div>
+              {serviceGroups.map((group) => (
+                <section className="services-group" key={group.title} aria-label={`${group.title} services`}>
+                  <p className="services-caption"><strong>{group.title.toUpperCase()}</strong> {group.caption}</p>
+                  <div className="services-grid">
+                    {group.services.map((service, index) => (
+                      <article className="service-card" key={service}>
+                        <span className="service-tape" aria-hidden="true" />
+                        <div className="service-note">
+                          <span className="service-number">0{index + 1}</span>
+                          <h3>{service}</h3>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </section>
+              ))}
             </div>
           </div>
         </div>
