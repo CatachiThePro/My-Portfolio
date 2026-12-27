@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fallow Skin sample site</title>
+<meta name="claude:search" content="A sample website for a made-up skin clinic called Fallow Skin. Visitors pick a treatment and a date, and a line of cream squeezed from a tube shows when to come in. It also has treatment prices, how a first visit works, aftercare, questions and a booking form. Calamine pink with dark red and cobalt blue.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A sample clinic website designed and built by Avneesh Tripathi. Pick a treatment and a date to see when to come in.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<style>
+/* Calamine lotion, an aluminium ointment tube, a pharmacy label. One type family, wide for names and plain for reading. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#23070f);--ink:light-dark(#47101f,#fbe3df);--soft:light-dark(#7b4450,#d8a9a8);--pink:light-dark(#f1ada5,#5d1c2a);--deep:light-dark(#47101f,#16040a);--blue:light-dark(#2137c8,#a9b6ff);--onblue:light-dark(#fff,#16040a);--line:light-dark(#47101f33,#fbe3df33);--field:light-dark(#fff,#33101a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:125%;font-weight:700;line-height:1.08;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:19px;line-height:1.25}p{margin:0}
+.in{max-width:1240px;margin:auto;padding-inline:clamp(16px,4vw,48px)}
+a{color:inherit;text-underline-offset:3px}
+button,.btn{font:600 17px/1.2 Archivo,Arial,sans-serif;min-height:48px;padding:13px 22px;border:0;border-radius:4px;background:var(--blue);color:var(--onblue);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+[hidden]{display:none!important}
+button:hover,.btn:hover{filter:brightness(1.12)}
+input,select,textarea{font:16px/1.4 Archivo,Arial,sans-serif;color:var(--ink);background:var(--field);border:1.5px solid var(--ink);border-radius:4px;min-height:48px;padding:11px 12px;width:100%}
+label{font-weight:600;font-size:15px;display:block;margin-bottom:6px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.note{background:var(--deep);color:#fbe3df;font-size:14px}.note .in{padding-block:9px}
+.hero{background:var(--pink);overflow:clip}
+.top{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;padding-block:18px}
+.top b{font-stretch:125%;font-weight:800;font-size:21px;letter-spacing:-.02em;margin-inline-end:auto}
+.top a{text-decoration:none;padding-block:10px;font-weight:600;font-size:16px}.top a:hover{text-decoration:underline}
+.pitch{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px clamp(32px,6vw,96px);padding-block:clamp(20px,3vw,40px) 8px;align-items:end}.pitch h1{grid-column:1/-1}.pitch h1 span{display:block}
+h1{font-size:clamp(34px,5vw,64px)}
+.pitch>p{font-size:19px;max-width:46ch}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.out{padding-block:18px 40px;display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between}
+.out p{max-width:62ch}.out strong{display:block;font-stretch:125%;font-size:clamp(21px,2.3vw,28px);line-height:1.2;margin-bottom:6px}
+#tube{display:block;width:100%;height:270px;margin-top:14px;overflow:visible}
+#tube text{font-family:Archivo,Arial,sans-serif;fill:var(--ink)}
+.sq{stroke-dasharray:1;animation:sq 1s cubic-bezier(.3,.1,.2,1) both}@keyframes sq{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.lab{animation:ap .3s .75s both}@keyframes ap{from{opacity:0}}
+@media(max-width:820px){.pitch{grid-template-columns:minmax(0,1fr)}#tube{height:620px;margin-top:26px}.top nav{order:3;width:100%;display:flex;gap:22px}}
+@media(max-width:460px){.plan{grid-template-columns:minmax(0,1fr)}}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 26px}
+</style>
+<div class="note"><div class="in">Sample website by Avneesh Tripathi. Fallow Skin isn't a real clinic, and its prices and timings are examples.</div></div>
+<header class="hero" id="top">
+  <div class="in">
+    <div class="top">
+      <b>Fallow Skin</b>
+      <nav aria-label="Main"><a href="#prices">Prices</a><a href="#first">First visit</a><a href="#after">Aftercare</a><a href="#questions">Questions</a></nav>
+      <a class="btn" style="padding:12px 20px" href="#book">Book a visit</a>
+    </div>
+    <div class="pitch">
+      <h1><span>Tell us the day.</span> <span>We'll count back.</span></h1>
+      <p>Skin needs time to settle after a treatment. Choose yours and the day you want to look your best, and see when to come in.</p>
+      <div class="plan">
+        <div><label for="treat">Treatment</label><select id="treat"></select></div>
+        <div><label for="day">Your day</label><input id="day" type="date"></div>
+      </div>
+    </div>
+  </div>
+  <div class="in"><svg id="tube" role="img" aria-labelledby="say"></svg></div>
+  <div class="in out">
+    <p aria-live="polite" id="say"></p>
+    <button id="use" type="button">Ask for this date</button>
+  </div>
+</header>
+
+<main>
+<style>
+section{padding-block:clamp(56px,8vw,104px)}
+.head{display:flex;flex-wrap:wrap;gap:12px 48px;justify-content:space-between;align-items:end;margin-bottom:28px}.head p{max-width:46ch;color:var(--soft)}
+table{border-collapse:collapse;width:100%}th{text-align:start;font-size:15px;font-weight:600;color:var(--soft);padding:10px 16px 10px 0}
+td{border-top:1.5px solid var(--line);padding:18px 16px 18px 0;vertical-align:top}
+td:first-child{font-stretch:115%;font-weight:700;font-size:18px;width:23%}td:nth-child(2){color:var(--soft);width:29%}
+.bar{display:block;height:12px;border-radius:9px;background:var(--pink);margin-top:7px}
+td:nth-child(5){font-weight:700;font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
+td button{background:none;color:var(--blue);padding:10px 0;min-height:44px;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+td:last-child{padding-block:8px;text-align:end}td i{font-style:normal;display:none}
+@media(max-width:760px){td i{display:inline}thead{display:none}tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;border-top:1.5px solid var(--line);padding-block:16px}td,td:nth-child(n){border:0;padding:0;width:auto;text-align:start}td:first-child{grid-column:1}td:nth-child(5){grid-column:2;grid-row:1}td:nth-child(2),td:nth-child(4){grid-column:1/-1}td:nth-child(3){color:var(--soft);font-size:16px;align-self:center}td:nth-child(3){grid-column:1;grid-row:3}td:nth-child(6){grid-column:2;grid-row:3}td:nth-child(4){grid-row:4}.bar{margin-block:4px 2px}}
+</style>
+<section id="prices"><div class="in">
+  <div class="head"><h2>What it costs, and how long it shows</h2><p>The pink bar is how long most people can tell you've had something done.</p></div>
+  <table><thead><tr><th>Treatment</th><th>Helps with</th><th>In the chair</th><th>Settles in</th><th>From</th><th><span style="position:absolute;clip-path:inset(50%)">Plan it</span></th></tr></thead><tbody id="rows"></tbody></table>
+</div></section>
+
+<style>
+.dark{background:var(--deep);color:#fbe3df}
+.steps{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:4fr 5fr 6fr;gap:0}
+.steps li{padding:22px 28px 0 0;border-top:10px solid #fbe3df}.steps li:nth-child(2){border-top:10px dotted #f1ada5}.steps li:nth-child(3){border-color:#f1ada5}
+.steps b{display:block;font-stretch:125%;font-size:clamp(26px,3vw,38px);line-height:1.1;margin-bottom:12px}.steps p{margin-top:8px;max-width:36ch;color:#e9c3c0}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr);gap:32px}}
+</style>
+<section class="dark" id="first"><div class="in">
+  <h2 style="max-width:18ch">Your first visit is only a conversation</h2>
+  <ol class="steps">
+    <li><b>40 minutes</b><h3>We look and listen</h3><p>A doctor checks your skin and medicines, and tells you what will help and what won't. It costs $60, taken off your treatment if you go ahead.</p></li>
+    <li><b>One week</b><h3>You think about it</h3><p>We never treat on the same day. You go home with a written plan and the full price.</p></li>
+    <li><b>Treatment day</b><h3>The same doctor treats you</h3><p>You leave with an aftercare card and a direct number. We check in with you two days later.</p></li>
+  </ol>
+</div></section>
+
+<style>
+.care{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px clamp(32px,6vw,96px);align-items:start}
+.days{margin:26px 0 0}.days div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding-block:16px;border-top:1.5px solid var(--line)}
+.days dt{font-stretch:125%;font-weight:700}.days dd{margin:0;max-width:56ch}
+.call{background:var(--pink);padding:clamp(24px,3vw,36px);border-radius:4px}.call ul{margin:14px 0 18px;padding-inline-start:20px}.call li{margin-bottom:6px}
+.tel{font-stretch:125%;font-weight:800;font-size:26px;text-decoration:none;white-space:nowrap}
+@media(max-width:820px){.care{grid-template-columns:minmax(0,1fr)}}@media(max-width:460px){.days div{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section id="after"><div class="in care">
+  <div><h2>The first two weeks</h2>
+    <dl class="days">
+      <div><dt>Same day</dt><dd>Expect some redness or small bumps. Skip the gym, the sauna and make-up until tomorrow.</dd></div>
+      <div><dt>Days 2 and 3</dt><dd>Bruises look their worst about now. We'll message you to see how it's going.</dd></div>
+      <div><dt>Week 1</dt><dd>Wear sunscreen every morning. Leave out retinol and scrubs until your skin feels normal.</dd></div>
+      <div><dt>Week 2</dt><dd>Most swelling has gone. This is when we look again and adjust anything that needs it.</dd></div>
+    </dl>
+  </div>
+  <div class="call"><h3>Call us straight away if</h3>
+    <ul><li>pain is getting worse, not better</li><li>skin turns white, grey or blotchy</li><li>your eyesight changes in any way</li></ul>
+    <a class="tel" href="tel:+16025550142">(602) 555-0142</a><p style="margin-top:8px">If you can't reach us, call 911 or go to the nearest emergency room.</p>
+  </div>
+</div></section>
+
+<style>
+.qa{background:var(--pink)}.qa .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:28px clamp(32px,6vw,96px)}
+details{border-top:1.5px solid var(--ink)}details:last-child{border-bottom:1.5px solid var(--ink)}
+summary{cursor:pointer;padding:18px 40px 18px 0;font-weight:700;font-stretch:115%;font-size:18px;list-style:none;position:relative}summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;inset-inline-end:6px;top:24px;width:10px;height:10px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;rotate:45deg;transition:rotate .2s}details[open] summary::after{rotate:225deg;top:29px}
+details p{padding:0 40px 20px 0;max-width:62ch}
+@media(max-width:820px){.qa .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="qa" id="questions"><div class="in">
+  <h2>Before you book</h2>
+  <div>
+    <details open><summary>Will I look different?</summary><p>You should look rested, not changed. We start with less than you might expect, and add more at the two-week check only if you want it.</p></details>
+    <details><summary>Does it hurt?</summary><p>Injections feel like a quick sting. Peels and laser feel hot for a few minutes. We can numb your skin first, which adds about 20 minutes.</p></details>
+    <details><summary>Can I come in if I'm pregnant or breastfeeding?</summary><p>Come and talk to us, but we don't offer injections, peels or laser until later. We can plan around it.</p></details>
+    <details><summary>What if I need to move my visit?</summary><p>Tell us by noon the day before and there's no charge.</p></details>
+    <details><summary>Do you offer packages?</summary><p>No. You pay for each treatment after you've had it, so you can stop whenever you like.</p></details>
+  </div>
+</div></section>
+
+<style>
+.book{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px clamp(32px,6vw,96px)}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:26px}form .w{grid-column:1/-1}
+.err{color:light-dark(#b0102c,#ffb3bd);font-size:15px;margin-top:5px;font-weight:600}.err:empty{display:none}
+#done:not(:empty){background:var(--pink);padding:20px;border-radius:4px}
+.hours{margin:14px 0 26px}.hours div{display:flex;justify-content:space-between;gap:16px;padding-block:10px;border-top:1.5px solid var(--line)}.hours dd{margin:0;font-variant-numeric:tabular-nums}
+@media(max-width:820px){.book{grid-template-columns:minmax(0,1fr)}}@media(max-width:460px){form{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="book"><div class="in book">
+  <div><h2>Book your first visit</h2>
+    <form id="form" novalidate>
+      <div><label for="name">Your name</label><input id="name" autocomplete="name"><p class="err" id="e-name" role="alert"></p></div>
+      <div><label for="mail">Email</label><input id="mail" type="email" autocomplete="email"><p class="err" id="e-mail" role="alert"></p></div>
+      <div><label for="want">I'm thinking about</label><select id="want"></select></div>
+      <div><label for="when">First visit on</label><input id="when" type="date"><p class="err" id="e-when" role="alert"></p></div>
+      <div class="w"><label for="more">Anything we should know (optional)</label><textarea id="more" rows="3"></textarea></div>
+      <div class="w"><button>Book first visit</button></div>
+      <p class="w" id="done" role="status"></p>
+    </form>
+  </div>
+  <div><h3>Opening hours</h3>
+    <dl class="hours"><div><dt>Tuesday to Friday</dt><dd>9 am to 6 pm</dd></div><div><dt>Saturday</dt><dd>9 am to 2 pm</dd></div><div><dt>Sunday and Monday</dt><dd>Closed</dd></div></dl>
+    <h3>Find us</h3><p style="margin-top:8px">12 Sample Street, Suite 3<br>Scottsdale, Arizona<br>Free parking behind the building</p>
+  </div>
+</div></section>
+</main>
+
+<style>
+footer{background:var(--deep);color:#fbe3df;padding-block:44px}footer .in{display:flex;flex-wrap:wrap;gap:18px 48px;justify-content:space-between;align-items:end}
+footer b{font-stretch:125%;font-weight:800;font-size:clamp(30px,6vw,64px);letter-spacing:-.03em;line-height:1}
+footer p{max-width:44ch;font-size:16px}
+</style>
+<footer><div class="in"><b>Fallow Skin</b>
+  <p>A sample clinic website, designed and built by Avneesh Tripathi. Want one for your clinic? See <a href="https://catachiedits.vercel.app/">catachiedits.vercel.app</a> or write to tavneesh04@gmail.com.</p>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i), DAY=864e5;
+// days: settle = marks fade, best = full effect
+const T=[
+ {id:'wrinkle',n:'Anti-wrinkle injections',f:'Frown lines, forehead, crow\'s feet',c:'20 min',settle:2,best:14,p:290},
+ {id:'filler',n:'Dermal filler',f:'Lips, cheeks, lines around the mouth',c:'45 min',settle:14,best:28,p:620},
+ {id:'peel',n:'Light peel',f:'Dullness, uneven tone, mild acne marks',c:'30 min',settle:7,best:14,p:160},
+ {id:'needle',n:'Microneedling',f:'Acne scars, large pores, texture',c:'60 min',settle:3,best:42,p:340},
+ {id:'laser',n:'Laser for redness',f:'Broken veins, flushing, red marks',c:'30 min',settle:10,best:42,p:380},
+ {id:'facial',n:'Doctor-led facial',f:'A clean, calm start before an event',c:'50 min',settle:1,best:3,p:140}
+];
+const spare=7, get=id=>T.find(t=>t.id===id);
+const mid=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()), add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const read=v=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const long=d=>d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}), short=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const gap=(a,b)=>Math.round((b-a)/DAY);
+const open=d=>{while(d.getDay()<2)d=add(d,-1);return d};      // closed Sunday and Monday
+const today=mid(new Date());
+const work=(t,day)=>{const treat=open(add(day,-t.best-spare)),first=open(add(treat,-7));return{treat,first,ok:first>today}};
+
+const opts=T.map(t=>`<option value="${t.id}">${t.n}</option>`).join('');
+$('treat').innerHTML=opts;$('want').innerHTML=opts+'<option value="unsure">I\'m not sure yet</option>';
+$('day').min=iso(add(today,1));$('day').value=iso(add(today,90));$('when').min=iso(add(today,1));
+
+$('rows').innerHTML=T.map(t=>`<tr><td>${t.n}</td><td>${t.f}</td><td>${t.c}<i> in the chair</i></td><td><i>Settles in </i>${t.settle===1?'1 day':t.settle+' days'}<span class="bar" style="width:${Math.max(6,t.settle/14*100)}%"></span></td><td>$${t.p}</td><td><button type="button" data-t="${t.id}" aria-label="Plan ${t.n}">Plan it</button></td></tr>`).join('');
+$('rows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('treat').value=b.dataset.t;show();$('top').scrollIntoView();$('day').focus({preventScroll:true})});
+
+let state=null;
+function show(){
+  const t=get($('treat').value),day=read($('day').value),say=$('say');
+  if(!day||day<=today){state=null;say.innerHTML='<strong>Pick a day to start</strong>Choose any date after today.';$('use').hidden=true;$('tube').innerHTML='';return}
+  const w=work(t,day);state={t,day,...w};
+  if(w.ok){
+    say.innerHTML=`<strong>Have your treatment by ${long(w.treat)}</strong>Come for a first visit by ${long(w.first)}. That leaves ${t.best} days for full results, and about a week to spare before ${long(day)}.`;
+  }else{
+    const fit=T.filter(x=>x!==t&&work(x,day).ok).map(x=>x.n.toLowerCase());
+    const list=fit.length>1?fit.slice(0,-1).join(', ')+' or '+fit.at(-1):fit[0];
+    say.innerHTML=`<strong>${long(day)} is too soon for this one</strong>${fit.length?`There's still time for ${list}.`:'Call us on (602) 555-0142 and we\'ll tell you honestly what can be done.'}`;
+  }
+  $('use').hidden=!w.ok;draw();
+}
+
+function draw(){
+  const s=$('tube');if(!state){return}
+  const W=s.clientWidth,H=s.clientHeight,tall=W<760,{t,treat,day,ok}=state,span=gap(treat,day);
+  s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const a=tall?150:Math.min(330,W*.27)+22,b=tall?H-40:W-46,line=tall?58:138,at=n=>a+(b-a)*n/span;
+  // the cream: a soft wave along the line
+  let d='';for(let i=0;i<=80;i++){const u=a-14+(b-a+14)*i/80,v=line+Math.sin(i/80*Math.PI*(tall?5:9))*(tall?6:8)*(1-Math.pow(i/80,6));d+=(i?'L':'M')+(tall?`${v.toFixed(1)} ${u.toFixed(1)}`:`${u.toFixed(1)} ${v.toFixed(1)}`)}
+  const off=tall?'translate(5 6)':'translate(4 9)',hi=tall?'translate(-7 0)':'translate(0 -8)',lo=tall?'translate(8 0)':'translate(0 9)';
+  const stroke=(c,w,x='',o=1)=>`<path class="sq" pathLength="1" d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${o}" transform="${x}"/>`;
+  const cream=ok?stroke('#47101f',40,off,.16)+stroke('#fffaf6',40)+stroke('#e9cfc8',7,lo,.75)+stroke('#fff',6,hi):'';
+  // the tube, drawn pointing right and turned for phones
+  const L=tall?150:Math.min(330,W*.27);
+  const tube=`<g transform="${tall?`translate(${line} 0) rotate(90)`:`translate(0 ${line})`}">
+    <path d="M6 -${tall?46:62} L${L-46} -40 Q${L-30} -38 ${L-28} -26 L${L-28} 26 Q${L-30} 38 ${L-46} 40 L6 ${tall?46:62} Z" fill="#47101f" opacity=".16" transform="translate(5 9)"/>
+    <path d="M6 -${tall?46:62} L${L-46} -40 Q${L-30} -38 ${L-28} -26 L${L-28} 26 Q${L-30} 38 ${L-46} 40 L6 ${tall?46:62} Z" fill="#dfe3e6"/>
+    <path d="M6 -${tall?46:62} L${L-46} -40 L${L-46} -24 L6 -${tall?28:38} Z" fill="#f8fafb"/><path d="M6 ${tall?46:62} L${L-46} 40 L${L-46} 25 L6 ${tall?30:40} Z" fill="#b5bcc2"/>
+    <rect x="0" y="-${tall?48:65}" width="16" height="${tall?96:130}" rx="2" fill="#c3cace"/><path d="M5 -${tall?44:60}V${tall?44:60}M10 -${tall?44:60}V${tall?44:60}" stroke="#8e979e" stroke-width="1.5"/>
+    ${tall?`<path d="M28 -41 L92 -35 L92 35 L28 41 Z" fill="#2137c8"/>`:`<path d="M44 -56 L${L-66} -42 L${L-66} 42 L44 56 Z" fill="#2137c8"/><text x="62" y="4" style="fill:#fff;font-weight:800;font-stretch:125%;font-size:${Math.max(24,L*.118)}px;letter-spacing:-.03em">Fallow</text><text x="63" y="27" style="fill:#dfe4ff;font-size:14px;font-weight:600">Give it time</text>`}
+    <rect x="${L-28}" y="-15" width="16" height="30" fill="#c3cace"/><path d="M${L-24} -15v30M${L-18} -15v30" stroke="#8e979e" stroke-width="2"/><rect x="${L-12}" y="-11" width="10" height="22" rx="2" fill="#aab2b8"/></g>`;
+  let marks='';
+  if(ok){
+    const m=[{n:0,h:'Treatment',s:short(treat)},{n:t.settle,h:'Marks have faded',s:short(add(treat,t.settle))},{n:t.best,h:'Full results',s:short(add(treat,t.best))},{n:span,h:'Your day',s:short(day)}];
+    if(tall){let last=-99;const ys=m.map(k=>{const y=Math.max(at(k.n),last+58);last=y;return y});const over=Math.max(0,ys[3]-(H-40));for(let i=3,cap=H-40;i>=0&&over;i--){ys[i]=Math.min(ys[i],cap);cap=ys[i]-58}
+      marks=m.map((k,i)=>`<g class="lab"><path d="M${line+24} ${at(k.n)}L${line+44} ${ys[i]}h12" fill="none" stroke="var(--ink)" stroke-width="2"/><circle cx="${line}" cy="${at(k.n)}" r="${i===3?11:6}" fill="${i===3?'#2137c8':'#47101f'}"/><text x="${line+66}" y="${ys[i]-3}" style="font-weight:700;font-size:18px">${k.h}</text><text x="${line+66}" y="${ys[i]+18}" style="font-size:16px">${k.s}</text></g>`).join('')}
+    else marks=m.map((k,i)=>{const x=at(k.n),up=i%2,y=up?line-62:line+62,e=i===3?'end':i?'middle':'start',tx=i===3?x+14:i?x:x-6;return`<g class="lab"><path d="M${x} ${line}V${y}" stroke="var(--ink)" stroke-width="2"/><circle cx="${x}" cy="${line}" r="${i===3?12:6}" fill="${i===3?'#2137c8':'#47101f'}"/><text x="${tx}" y="${up?y-30:y+22}" text-anchor="${e}" style="font-weight:700;font-size:18px">${k.h}</text><text x="${tx}" y="${up?y-9:y+43}" text-anchor="${e}" style="font-size:16px">${k.s}</text></g>`}).join('');
+  }
+  s.innerHTML=cream+tube+marks;
+}
+for(const i of['treat','day'])$(i).addEventListener('change',show);
+let lastW=0;const ro=new ResizeObserver(()=>{const w=$('tube').clientWidth;if(Math.abs(w-lastW)>2){lastW=w;draw()}});ro.observe($('tube'));
+
+$('use').addEventListener('click',()=>{if(!state)return;$('want').value=state.t.id;$('when').value=iso(state.first);$('e-when').textContent='';$('book').scrollIntoView();$('name').focus({preventScroll:true})});
+
+$('form').addEventListener('submit',e=>{e.preventDefault();
+  const d=read($('when').value),bad={name:$('name').value.trim()?'':'Add your name so we know who to expect.',mail:/^\S+@\S+\.\S+$/.test($('mail').value.trim())?'':'Add an email like name@example.com.',when:!d||d<=today?'Choose a date after today.':d.getDay()<2?'We\'re closed on Sundays and Mondays. Choose another day.':''};
+  let first;for(const k in bad){$('e-'+k).textContent=bad[k];$(k).setAttribute('aria-invalid',!!bad[k]);if(bad[k]&&!first)first=$(k)}
+  $('done').textContent='';if(first){first.focus();return}
+  $('done').textContent=`This is a sample site, so nothing was booked or sent. On a real clinic's site, ${$('name').value.trim()} would now get a confirmation for ${long(d)}.`;
+  e.target.reset();$('when').min=iso(add(today,1));
+});
+show();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

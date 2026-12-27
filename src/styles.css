@@ -124,7 +124,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
   position: absolute;
   z-index: 4;
   top: 6.5%;
-  left: calc(6.5% + clamp(118px, 12.5vw, 152px));
+  left: calc(6.5% + 38px + clamp(7px, .95vw, 12px) * 23.5);
   padding: 9px 16px;
   border: 1px solid rgba(255, 255, 255, .82);
   border-radius: 999px;
@@ -217,6 +217,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 .project-card { min-width: 0; }
 .project-video { display: block; width: 100%; aspect-ratio: 9 / 16; border: 1px solid rgba(255,255,255,.8); border-radius: 20px; background: #171717; box-shadow: 0 9px 26px rgba(24, 28, 32, .11); object-fit: contain; }
 .project-video.is-landscape { aspect-ratio: 16 / 9; }
+.project-site { display: block; overflow: hidden; border: 1px solid rgba(255,255,255,.8); border-radius: 20px; box-shadow: 0 9px 26px rgba(24, 28, 32, .11); }
+.project-site img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.project-open { display: inline-block; text-decoration: underline; margin: 2px 4px 0; padding: 8px 0; font-size: 14px; text-underline-offset: 3px; }
+.project-site:focus-visible, .project-open:focus-visible { outline: 3px solid #111; outline-offset: 3px; }
 .project-title { margin: 11px 4px 0; font-size: 14px; font-weight: 600; line-height: 1.35; }
 .empty-category { grid-column: 1 / -1; margin: 0; padding: 20px; border: 1px solid var(--rule); color: var(--muted); font-size: 11px; }
 
@@ -475,7 +479,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
   .service-tape { width: 38px; height: 61px; }
   .category-toggle { grid-template-columns: 22px 1fr auto; gap: 6px; }
   .category-action { gap: 6px; }
-  .category-action > span:first-child { max-width: 38px; text-align: right; white-space: normal; }
+  .category-action > span:first-child { max-width: 48px; text-align: right; white-space: normal; }
 }
 
 @media (prefers-reduced-motion: reduce) {

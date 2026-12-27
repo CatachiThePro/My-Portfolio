@@ -3,6 +3,7 @@ import { useState } from 'react'
 const categories = [
   'Short-form Videos',
   'Long-form Videos',
+  'Websites',
 ]
 
 const videosByTopic = {
@@ -72,6 +73,14 @@ const subtopicsByCategory = {
       ],
     },
   ],
+  Websites: [
+    {
+      title: 'Clinic Websites',
+      videos: [
+        { title: 'Skin clinic: sample site with a date planner', href: '/samples/fallow-skin/', image: '/images/site-fallow-skin.jpg' },
+      ],
+    },
+  ],
 }
 
 const services = [
@@ -90,7 +99,7 @@ function App() {
     <main className="portfolio" id="top">
       <header className="site-header">
         <a className="wordmark" href="#top" aria-label="Avneesh Tripathi home">
-          <span className="wordmark-name">AVNEESH TRIPATHI<small>VIDEO EDITOR</small></span>
+          <span className="wordmark-name">AVNEESH TRIPATHI<small>VIDEO &amp; WEB</small></span>
         </a>
         <nav aria-label="Main navigation">
           <a href="#about">About</a>
@@ -101,7 +110,7 @@ function App() {
       </header>
 
       <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-label hero-label-left">VIDEO EDITOR</div>
+        <div className="hero-label hero-label-left">VIDEO EDITOR &amp; WEB DESIGNER</div>
         <div className="hero-label hero-label-right">2026</div>
         <h1 id="hero-title" aria-label="Portfolio">
           <span aria-hidden="true">PORTF</span>
@@ -144,7 +153,7 @@ function App() {
               <h2 id="about-title">HELLO</h2>
               <h3>Hi, I’m Avneesh Tripathi.</h3>
               <p>Great editing is more than smooth transitions and visual effects. It’s about capturing attention, keeping viewers engaged, and delivering a message people remember.</p>
-              <p>I create cinematic video edits and motion design for brands, creators, and businesses, with a focus on clear storytelling and purposeful pacing.</p>
+              <p>I create cinematic video edits and motion design for brands, creators, and businesses, with a focus on clear storytelling and purposeful pacing. I also design and build websites.</p>
             </div>
             <section className="education-block" aria-labelledby="education-title">
               <h3 id="education-title">EDUCATION</h3>
@@ -212,10 +221,12 @@ function App() {
             <span className="services-title-cycle">
               <span>VIDEO EDITOR</span><i>♦ ♣</i>
               <span>MOTION DESIGNER</span><i>♦ ♣</i>
+              <span>WEB DESIGNER</span><i>♦ ♣</i>
             </span>
             <span className="services-title-cycle" aria-hidden="true">
               <span>VIDEO EDITOR</span><i>♦ ♣</i>
               <span>MOTION DESIGNER</span><i>♦ ♣</i>
+              <span>WEB DESIGNER</span><i>♦ ♣</i>
             </span>
           </div>
           <img className="services-portrait" src="/images/avneesh-services-cutout.png" alt="" aria-hidden="true" loading="lazy" decoding="async" />
@@ -247,7 +258,7 @@ function App() {
             <p className="eyebrow">04 — SELECTED PROJECTS</p>
             <h2>Work by format</h2>
           </div>
-          <p className="section-note">Two formats<br />for video work.</p>
+          <p className="section-note">Video in two formats,<br />plus websites.</p>
         </div>
 
         <div className="category-groups">
@@ -257,8 +268,12 @@ function App() {
             const isOpen = Boolean(openCategories[category])
             const contentId = `category-content-${index}`
             const renderVideoCard = (video, videoIndex, label = category) => (
-              <article className="project-card" key={video.src ?? video.youtubeId}>
-                {video.youtubeId ? (
+              <article className="project-card" key={video.src ?? video.youtubeId ?? video.href}>
+                {video.href ? (
+                  <a className="project-site" href={video.href} target="_blank" rel="noreferrer" aria-label={`Open ${video.title}`}>
+                    <img src={video.image} alt="" loading="lazy" decoding="async" />
+                  </a>
+                ) : video.youtubeId ? (
                   <iframe
                     className={`project-video${video.landscape ? ' is-landscape' : ''}`}
                     src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}`}
@@ -280,6 +295,7 @@ function App() {
                   />
                 )}
                 {video.title && <h4 className="project-title">{video.title}</h4>}
+                {video.href && <a className="project-open" href={video.href} target="_blank" rel="noreferrer">Open the website</a>}
               </article>
             )
 
@@ -300,7 +316,7 @@ function App() {
                     <span className="category-title">{category}</span>
                   </span>
                   <span className="category-action">
-                    <span>{categoryVideos.length} VIDEOS</span>
+                    <span>{categoryVideos.length} {category === 'Websites' ? (categoryVideos.length === 1 ? 'WEBSITE' : 'WEBSITES') : 'VIDEOS'}</span>
                     <span className={`category-chevron${isOpen ? ' is-open' : ''}`} aria-hidden="true">+</span>
                   </span>
                 </button>
@@ -330,7 +346,7 @@ function App() {
 
       <footer className="site-footer">
         <a className="footer-mark" href="#top">AVNEESH TRIPATHI</a>
-        <p>© {new Date().getFullYear()} · VIDEO EDITOR</p>
+        <p>© {new Date().getFullYear()} · VIDEO EDITOR &amp; WEB DESIGNER</p>
         <div className="footer-contact">
           <a href="mailto:tavneesh04@gmail.com">TAVNEESH04@GMAIL.COM <span aria-hidden="true">↗</span></a>
           <a href="tel:+917355167784">+91 73551 67784 <span aria-hidden="true">↗</span></a>
